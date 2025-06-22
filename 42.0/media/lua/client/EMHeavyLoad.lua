@@ -1,6 +1,6 @@
 -- ADDITIONAL EFFECTS TO HEAVY LOAD MOODLE
 -- If the player is with a Heavy Load there are minimum chances of getting a fracture.
-function EMfracturesIfHeavyLoad(player)
+function EMfracturesIfHeavyLoad(player, bodyDamage)
     --print("EM Logger: running EMfracturesIfHeavyLoad function");
 	
     -- The player has Heavy Load and is not in a vehicle
@@ -76,9 +76,14 @@ function EMfracturesIfHeavyLoad(player)
         if ZombRand(baseChance) == 0 then
             --print("Fracturing the player");
             local fracturesBodyPart = {"Hand_L", "Hand_R", "ForeArm_L", "ForeArm_R", "UpperArm_L", "UpperArm_R", "Torso_Lower", "Groin", "UpperLeg_L", "UpperLeg_R", "LowerLeg_L", "LowerLeg_R", "Foot_L", "Foot_R"}
-	        local randNumber = ZombRand(1, 15)
-	        local bodyPart = BodyPartType.FromString(fracturesBodyPart[randNumber])
-	        local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPart)
+	        local bodyPartString = fracturesBodyPart[ZombRand(1, 15)]
+            
+            --[[ local randNumber = ZombRand(1, 15) ]]
+	        --[[ local bodyPart = BodyPartType.FromString(fracturesBodyPart[randNumber])
+	        local playerBodyPart = player:getBodyDamage():getBodyPart(bodyPart) ]]
+
+            local playerBodyPart = PPUgetPlayerBodyPartFromString(bodyDamage, bodyPartString)
+
             playerBodyPart:setFractureTime(ZombRand(30, 50))
         end
     end
