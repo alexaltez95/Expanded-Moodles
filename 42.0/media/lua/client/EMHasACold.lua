@@ -1,6 +1,6 @@
 -- ADDITIONAL EFFECTS TO HASACOLD MOODLE
 function EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
-    --print("EM Logger: running EMextraEffectsWhenHavingACold function");
+    --print("EM Logger: running EMextraEffectsWhenHavingACold function")
     if player:getMoodles():getMoodleLevel(MoodleType.HasACold) == 1 then
         -- HEADACHE
         PPUapplyPain(player, bodyDamage, "Head", ZombRand(20), ZombRand(30))
@@ -22,7 +22,7 @@ function EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
         -- FATIGUE
         PPUincreaseFatigue(player, stats, ZombRand(9), 0.13)
         -- ENDURANCE
-        EMdecreaseEndurance(player, ZombRand(9), 0.13)
+        PPUdecreaseEndurance(player, stats, ZombRand(9), 0.13)
         -- POISON
         PPUincreaseFoodSickness(player, bodyDamage, ZombRand(5), ZombRand(20))
     end
