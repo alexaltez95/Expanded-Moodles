@@ -1,7 +1,6 @@
 id=ExpandedMoodles
 name=Expanded Moodles
 author=PepperCat
-require=\PepperCatsUtils
-versionMin=42.0.0
+versionMin=42.13.0
 poster=poster.png
 icon=icon.png

@@ -3,16 +3,13 @@ function EMEveryOneMinuteMain()
 
     for playerIndex = 0, getNumActivePlayers()-1 do
         local player = getSpecificPlayer(playerIndex)
-        -- CALL TO OTHER METHODS THAT RUNS BASED ON THE EveryOneMinute EVENT
 
-        -- Get the player's bodyDamage
-        local bodyDamage = player:getBodyDamage()
         -- Get the player's stats
         local stats = player:getStats()
 
-        EMexpandedMoodlesCheckStats(player, bodyDamage, stats)
+        EMexpandedMoodlesCheckStats(player, stats)
 
-        EMfracturesIfHeavyLoad(player, bodyDamage)
+        --EMfracturesIfHeavyLoad(player, bodyDamage)
         
     end
 end
@@ -30,11 +27,11 @@ function EMEveryTenMinutesMain()
         -- Get the player's stats
         local stats = player:getStats()
            
-        EMgetAColdWhenWet(player, bodyDamage)
+        --EMgetAColdWhenWet(player, bodyDamage)
 
-        EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
+        --EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
 
-        EMgetSicknessIfInjured(player, bodyDamage, stats)
+        --EMgetSicknessIfInjured(player, bodyDamage, stats)
     end
 end
 Events.EveryTenMinutes.Add(EMEveryTenMinutesMain)
