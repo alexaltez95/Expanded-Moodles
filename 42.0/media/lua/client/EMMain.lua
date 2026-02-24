@@ -6,10 +6,12 @@ function EMEveryOneMinuteMain()
 
         -- Get the player's stats
         local stats = player:getStats()
+        -- Get the player's bodyDamage
+        local bodyDamage = player:getBodyDamage()
 
         EMexpandedMoodlesCheckStats(player, stats)
 
-        --EMfracturesIfHeavyLoad(player, bodyDamage)
+        EMfracturesIfHeavyLoad(player, bodyDamage)
         
     end
 end
