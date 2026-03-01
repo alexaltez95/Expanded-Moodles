@@ -1,5 +1,4 @@
 function EMnewCharacterInitializations(playernum, character)
-    print("EM Logger: running EMnewCharacterInitializations function")
     local player = getSpecificPlayer(playernum)
 
     -- INITIALIZATION FOR GENERATING A COLD BY BEING WET

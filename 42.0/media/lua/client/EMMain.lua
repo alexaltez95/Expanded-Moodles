@@ -29,11 +29,11 @@ function EMEveryTenMinutesMain()
         -- Get the player's stats
         local stats = player:getStats()
            
-        --EMgetAColdWhenWet(player, bodyDamage)
+        EMgetAColdWhenWet(player, bodyDamage)
 
-        --EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
+        EMextraEffectsWhenHavingACold(player, bodyDamage, stats)
 
-        --EMgetSicknessIfInjured(player, bodyDamage, stats)
+        EMgetSicknessIfInjured(player, stats)
     end
 end
 Events.EveryTenMinutes.Add(EMEveryTenMinutesMain)
